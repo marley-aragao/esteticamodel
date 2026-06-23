@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doutora | Estética Avançada & Bem-Estar</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Elegante/Serif) e Montserrat (Limpa/Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght=200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            light: '#E5C49F',
+                            DEFAULT: '#C5A880', // Ouro Champagne
+                            dark: '#A38458',
+                            metallic: '#D4AF37'
+                        },
+                        espresso: {
+                            light: '#3D2622',
+                            DEFAULT: '#221412', // Castanho Profundo
+                            dark: '#140B0A'
+                        },
+                        ivory: {
+                            light: '#FCFAF7',
+                            DEFAULT: '#FAF6F0', // Branco Marfim Quente
+                            dark: '#EFEAE2'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para refinamento estético */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #C5A880 50%, #A38458 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #E5C49F 0%, #C5A880 50%, #A38458 100%);
+        }
+        /* Personalização de Barra de Rolagem Elegante */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #140B0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A880;
+            border-radius: 4px;
+        }
+        /* Efeito de transição suave */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-ivory font-sans text-espresso-dark overflow-x-hidden">
+
+    <!-- CABEÇALHO / NAVEGAÇÃO (Menu minimalista com transparência premium) -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-espresso-dark/90 backdrop-blur-md border-b border-gold/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logótipo Editorial -->
+            <a href="#" class="group">
+                <span class="font-serif text-2xl tracking-[0.2em] text-white group-hover:text-gold transition-colors duration-300">
+                    CLÍNICA<span class="text-gold font-light">ESTÉTICA</span>
+                </span>
+                <span class="block text-[9px] tracking-[0.4em] text-gold uppercase -mt-1">Alta Performance & Harmonia</span>
+            </a>
+            
+            <!-- Hiperligações de Navegação -->
+            <nav class="hidden md:flex space-x-10 text-xs tracking-[0.2em] uppercase font-light text-white/85">
+                <a href="#inicio" class="hover:text-gold transition-colors duration-300 py-1 border-b border-transparent hover:border-gold">Início</a>
+                <a href="#sobre" class="hover:text-gold transition-colors duration-300 py-1 border-b border-transparent hover:border-gold">A Profissional</a>
+                <a href="#especialidades" class="hover:text-gold transition-colors duration-300 py-1 border-b border-transparent hover:border-gold">Especialidades</a>
+                <a href="#resultados" class="hover:text-gold transition-colors duration-300 py-1 border-b border-transparent hover:border-gold">Resultados</a>
+                <a href="#agendamento" class="hover:text-gold transition-colors duration-300 py-1 border-b border-transparent hover:border-gold">Contacto</a>
+            </nav>
+
+            <!-- CTA Lateral -->
+            <div class="hidden lg:block">
+                <a href="#agendamento" class="border border-gold text-gold text-[10px] tracking-[0.25em] uppercase px-5 py-2.5 hover:bg-gold hover:text-espresso-dark transition-all duration-500 rounded-sm">
+                    Agende a sua Consulta
+                </a>
+            </div>
+
+            <!-- Botão do Menu Móvel -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none flex flex-col justify-between h-4 w-6">
+                <span class="h-[1px] w-full bg-gold transition-transform duration-300" id="line1"></span>
+                <span class="h-[1px] w-full bg-gold transition-opacity duration-300" id="line2"></span>
+                <span class="h-[1px] w-full bg-gold transition-transform duration-300" id="line3"></span>
+            </button>
+        </div>
+
+        <!-- Contentor do Menu Móvel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-espresso-dark border-b border-gold/20 px-6 py-8 space-y-6 text-center">
+            <a href="#inicio" class="block text-sm tracking-[0.2em] text-white/90 hover:text-gold transition-colors py-2 uppercase font-light">Início</a>
+            <a href="#sobre" class="block text-sm tracking-[0.2em] text-white/90 hover:text-gold transition-colors py-2 uppercase font-light">A Profissional</a>
+            <a href="#especialidades" class="block text-sm tracking-[0.2em] text-white/90 hover:text-gold transition-colors py-2 uppercase font-light">Especialidades</a>
+            <a href="#resultados" class="block text-sm tracking-[0.2em] text-white/90 hover:text-gold transition-colors py-2 uppercase font-light">Resultados</a>
+            <a href="#agendamento" class="block text-sm tracking-[0.2em] text-white/90 hover:text-gold transition-colors py-2 uppercase font-light">Contacto</a>
+            <a href="#agendamento" class="inline-block border border-gold text-gold text-[10px] tracking-[0.2em] uppercase px-6 py-3 hover:bg-gold hover:text-espresso-dark transition-colors duration-300 w-full">Agendar Consulta</a>
+        </div>
+    </header>
+
+    <!-- SECÇÃO HERO (Início - Castanho Profundo / Preto / Ouro) -->
+    <section id="inicio" class="relative bg-gradient-to-b from-espresso-dark to-espresso min-h-screen flex items-center pt-24 lg:pt-32 overflow-hidden z-10">
+        <!-- Detalhes de luz dourada em background (Efeito Glowing sofisticado) -->
+        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-gold/5 rounded-full blur-[150px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[400px] h-[400px] bg-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
+            <!-- Lado Esquerdo: Mensagem e Branding -->
+            <div class="lg:col-span-7 text-left space-y-8 py-10">
+                <div class="space-y-3">
+                    <span class="text-gold tracking-[0.4em] uppercase text-xs font-semibold block">Harmonia · Sofisticação · Ciência</span>
+                    <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-light leading-[1.1] tracking-tight">
+                        A arte de <br>
+                        <span class="font-light italic text-gold-gradient">esculpir</span> a sua <br>
+                        melhor versão.
+                    </h1>
+                </div>
+                
+                <p class="text-white/60 text-sm md:text-base font-light leading-relaxed max-w-xl tracking-wide">
+                    Estética avançada personalizada para realçar a sua estrutura facial e corporal com naturalidade. Procedimentos minimamente invasivos com rigor clínico e toque artístico.
+                </p>
+
+                <!-- CTA duplo -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#agendamento" class="bg-gold-gradient text-espresso-dark font-medium text-xs tracking-[0.25em] uppercase px-8 py-4 hover:shadow-2xl hover:shadow-gold/20 transition-all duration-300 rounded-sm text-center">
+                        Reservar Diagnóstico
+                    </a>
+                    <a href="#especialidades" class="border border-white/20 text-white font-light text-xs tracking-[0.25em] uppercase px-8 py-4 hover:border-gold hover:text-gold transition-all duration-300 rounded-sm text-center">
+                        Ver Tratamentos
+                    </a>
+                </div>
+
+                <!-- Estatísticas editoriais sem ícones -->
+                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-white/10 max-w-lg">
+                    <div>
+                        <span class="block font-serif text-3xl text-gold font-light">12+</span>
+                        <span class="text-[9px] tracking-[0.2em] uppercase text-white/40 block mt-1">Anos de Prática</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl text-gold font-light">5k+</span>
+                        <span class="text-[9px] tracking-[0.2em] uppercase text-white/40 block mt-1">Vidas Transformadas</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl text-gold font-light">100%</span>
+                        <span class="text-[9px] tracking-[0.2em] uppercase text-white/40 block mt-1">Exclusividade</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lado Direito: A Moldura do Arco com a Imagem "Estourando" (Efeito 3D Pop-out com corte na base) -->
+            <!-- NOTA: Adicionámos 'overflow-hidden' neste contentor para que a imagem seja cortada perfeitamente na linha inferior da moldura -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end relative h-[500px] md:h-[650px] lg:h-[700px] w-full group overflow-hidden">
+                
+                <!-- 1. Arco de Fundo (A Moldura Dourada) -->
+                <div class="absolute bottom-0 w-[280px] md:w-[380px] h-[380px] md:h-[510px] lg:h-[580px] bg-gradient-to-b from-espresso/60 to-espresso-dark/95 rounded-t-full border-t-2 border-x-2 border-gold/30 shadow-[0_-20px_50px_rgba(197,168,128,0.15)] transition-transform duration-500 group-hover:border-gold">
+                    <!-- Brilho Interno do Arco -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#140B0A] via-transparent to-transparent opacity-80 rounded-t-full"></div>
+                </div>
+                
+                <!-- 2. Imagem da Doutora (Z-Index maior, flutuando à frente do arco com translação controlada) -->
+                <div class="absolute bottom-0 w-[300px] md:w-[410px] h-[450px] md:h-[600px] lg:h-[680px] z-30 pointer-events-none flex items-end justify-center">
+                    
+                    <!-- ========================================================================= -->
+                    <!-- CONTROLO DE ALTURA DA IMAGEM (Ajuste o valor de translate-y para o corte)   -->
+                    <!-- Se quiser SUBIR a imagem (cortar menos): diminua o valor (ex: translate-y-[20px] ou translate-y-[0px]) -->
+                    <!-- Se quiser DESCER a imagem (cortar mais): aumente o valor (ex: translate-y-[60px] ou translate-y-[80px]) -->
+                    <!-- ========================================================================= -->
+                    <img id="doctor-img" src="pngwing.com (1).png" alt="Doutora Isabella Monte-Mor" class="w-full h-full object-contain object-bottom transition-all duration-700 group-hover:scale-[1.04] filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)] translate-y-[45px]">
+                
+                </div>
+
+                <!-- Sombra decorativa traseira -->
+                <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[340px] md:w-[440px] h-10 bg-black/40 blur-2xl rounded-full z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO SOBRE MIM (Branco Marfim Quente - Transição elegante sob o arco) -->
+    <section id="sobre" class="relative bg-ivory pt-32 pb-24 z-20">
+        <!-- Detalhe geométrico de linha fina para dividir secções elegantemente -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-24 bg-gradient-to-b from-gold to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+                
+                <!-- Coluna Esquerda: Citação e Assinatura -->
+                <div class="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
+                    <span class="text-gold tracking-[0.3em] uppercase text-xs font-semibold block">Ciência e Delicadeza</span>
+                    
+                    <h2 class="font-serif text-4xl md:text-5xl text-espresso-dark font-light leading-tight">
+                        “A beleza que importa é aquela que te faz sentir inteira e autêntica.”
+                    </h2>
+
+                    <div class="border-l-2 border-gold pl-6 py-2">
+                        <span class="block font-serif text-xl italic text-espresso">Dra. Isabella Monte-Mor</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-espresso-dark/60 block mt-1">Esteticista e Cosmetóloga Facial Avançada</span>
+                    </div>
+
+                    <div class="bg-white/60 backdrop-blur-md border border-gold/15 p-6 rounded-sm space-y-4 shadow-sm">
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-espresso font-semibold block">A Minha Missão</span>
+                        <p class="text-xs text-espresso-dark/80 font-light leading-relaxed">
+                            Proporcionar um refúgio de relaxamento e transformação por meio de toques precisos, alta tecnologia e protocolos bioestáticos exclusivos que respeitam a anatomia individual de cada paciente.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Biografia & Pilares de Trabalho -->
+                <div class="lg:col-span-7 space-y-12">
+                    <div class="space-y-6">
+                        <p class="font-serif text-2xl text-espresso italic">Uma abordagem sofisticada para o cuidado da pele.</p>
+                        <p class="text-sm font-light text-espresso-dark/80 leading-relaxed tracking-wide">
+                            Com formação clínica rigorosa e constante aperfeiçoamento nas capitais globais de cosmetologia médica, desenvolvi uma metodologia exclusiva. Cada sessão inicia-se com uma análise cutânea profunda em três espectros de luz para diagnosticar exatamente o que a sua derme precisa.
+                        </p>
+                        <p class="text-sm font-light text-espresso-dark/80 leading-relaxed tracking-wide">
+                            Entendemos que o envelhecimento é um processo individual. Por isso, recusamos receitas prontas. Nossos tratamentos combinam a eficiência dos bioestimuladores de colagénio, peelings mecânicos inovadores e a suavidade de massagens modeladoras faciais com drenagem linfática integrativa.
+                        </p>
+                    </div>
+
+                    <!-- Os Três Pilares (Sem ícones, representação em blocos numerados minimalistas) -->
+                    <div class="space-y-8 pt-6 border-t border-gold/20">
+                        <span class="text-[11px] tracking-[0.3em] uppercase text-gold font-bold block">Fundamentos da Clínica</span>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Pilar I -->
+                            <div class="space-y-3">
+                                <span class="font-serif text-3xl text-gold font-light block">I.</span>
+                                <h3 class="font-serif text-lg text-espresso-dark font-medium">Diagnóstico 3D</h3>
+                                <p class="text-xs font-light text-espresso-dark/70 leading-relaxed">Análise dermatológica avançada para mapeamento minucioso das camadas de elastina e colagénio.</p>
+                            </div>
+                            <!-- Pilar II -->
+                            <div class="space-y-3">
+                                <span class="font-serif text-3xl text-gold font-light block">II.</span>
+                                <h3 class="font-serif text-lg text-espresso-dark font-medium">Cosmecêutica Limpa</h3>
+                                <p class="text-xs font-light text-espresso-dark/70 leading-relaxed">Utilização exclusiva de ativos veganos, puros, hipoalergénicos e de alta absorção molecular.</p>
+                            </div>
+                            <!-- Pilar III -->
+                            <div class="space-y-3">
+                                <span class="font-serif text-3xl text-gold font-light block">III.</span>
+                                <h3 class="font-serif text-lg text-espresso-dark font-medium">Retorno Natural</h3>
+                                <p class="text-xs font-light text-espresso-dark/70 leading-relaxed">Garantia de resultados simétricos e orgânicos, evitando excessos e preservando a expressividade.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO ESPECIALIDADES / TRATAMENTOS (Espresso Profundo / Ouro) -->
+    <section id="especialidades" class="relative bg-espresso-dark py-28 text-white overflow-hidden z-20">
+        <!-- Sombra decorativa superior para fundir com a secção clara -->
+        <div class="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-ivory to-transparent opacity-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <!-- Cabeçalho da Secção -->
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-20">
+                <span class="text-gold tracking-[0.4em] uppercase text-xs font-semibold block">Menu de Tratamentos</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-white font-light">Especialidades Exclusivas</h2>
+                <div class="w-16 h-[1px] bg-gold mx-auto mt-4"></div>
+                <p class="text-white/60 text-xs md:text-sm font-light tracking-wide max-w-lg mx-auto">
+                    A alta tecnologia de ativos encapsulados combinada a protocolos manuais patenteados para rejuvenescimento global.
+                </p>
+            </div>
+
+            <!-- Grelha de Serviços (Design editorial luxuoso) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Serviço 01 -->
+                <div class="bg-espresso/40 border border-gold/10 hover:border-gold/60 p-8 flex flex-col justify-between h-[320px] transition-all duration-500 hover:-translate-y-2 group rounded-sm shadow-xl">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-serif text-4xl text-gold/20 group-hover:text-gold transition-colors duration-500 font-light">01</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-gold-dark font-semibold">Mais Procurado</span>
+                        </div>
+                        <h3 class="font-serif text-xl tracking-wide text-white group-hover:text-gold transition-colors duration-500">Rejuvenescimento Ultra-Focado</h3>
+                        <p class="text-white/60 text-xs font-light leading-relaxed">
+                            Aplicação de ultrassom microfocado aliado a bioestimuladores que agem nas camadas mais profundas, firmando o SMAS facial e reduzindo a flacidez.
+                        </p>
+                    </div>
+                    <a href="#agendamento" class="text-gold text-[10px] tracking-widest uppercase font-semibold border-b border-gold/20 pb-1 self-start hover:border-gold hover:text-white transition-all duration-300">Saber Mais</a>
+                </div>
+
+                <!-- Serviço 02 -->
+                <div class="bg-espresso/40 border border-gold/10 hover:border-gold/60 p-8 flex flex-col justify-between h-[320px] transition-all duration-500 hover:-translate-y-2 group rounded-sm shadow-xl">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-serif text-4xl text-gold/20 group-hover:text-gold transition-colors duration-500 font-light">02</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-white/30 font-semibold">Manual Luxury</span>
+                        </div>
+                        <h3 class="font-serif text-xl tracking-wide text-white group-hover:text-gold transition-colors duration-500">Sculpting Facial Express</h3>
+                        <p class="text-white/60 text-xs font-light leading-relaxed">
+                            Massagem miofascial profunda para libertação de tensões musculares, contorno de mandíbula instantâneo e redução imediata de retenção de líquidos.
+                        </p>
+                    </div>
+                    <a href="#agendamento" class="text-gold text-[10px] tracking-widest uppercase font-semibold border-b border-gold/20 pb-1 self-start hover:border-gold hover:text-white transition-all duration-300">Saber Mais</a>
+                </div>
+
+                <!-- Serviço 03 -->
+                <div class="bg-espresso/40 border border-gold/10 hover:border-gold/60 p-8 flex flex-col justify-between h-[320px] transition-all duration-500 hover:-translate-y-2 group rounded-sm shadow-xl">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-serif text-4xl text-gold/20 group-hover:text-gold transition-colors duration-500 font-light">03</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-white/30 font-semibold">Clínico Avançado</span>
+                        </div>
+                        <h3 class="font-serif text-xl tracking-wide text-white group-hover:text-gold transition-colors duration-500">Peeling Regenerador 4D</h3>
+                        <p class="text-white/60 text-xs font-light leading-relaxed">
+                            Uma infusão sinérgica de ácidos nobres e fatores de crescimento que descamam suavemente a derme, tratando melasmas e cicatrizes de acne.
+                        </p>
+                    </div>
+                    <a href="#agendamento" class="text-gold text-[10px] tracking-widest uppercase font-semibold border-b border-gold/20 pb-1 self-start hover:border-gold hover:text-white transition-all duration-300">Saber Mais</a>
+                </div>
+
+                <!-- Serviço 04 -->
+                <div class="bg-espresso/40 border border-gold/10 hover:border-gold/60 p-8 flex flex-col justify-between h-[320px] transition-all duration-500 hover:-translate-y-2 group rounded-sm shadow-xl">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-serif text-4xl text-gold/20 group-hover:text-gold transition-colors duration-500 font-light">04</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-white/30 font-semibold">Cosmético Premium</span>
+                        </div>
+                        <h3 class="font-serif text-xl tracking-wide text-white group-hover:text-gold transition-colors duration-500">Limpeza de Pele Diamante</h3>
+                        <p class="text-white/60 text-xs font-light leading-relaxed">
+                            Protocolo completo com extração indolor através de ultrassom, máscara purificante de argila negra e terapia de LED azul para fechar poros.
+                        </p>
+                    </div>
+                    <a href="#agendamento" class="text-gold text-[10px] tracking-widest uppercase font-semibold border-b border-gold/20 pb-1 self-start hover:border-gold hover:text-white transition-all duration-300">Saber Mais</a>
+                </div>
+
+                <!-- Serviço 05 -->
+                <div class="bg-espresso/40 border border-gold/10 hover:border-gold/60 p-8 flex flex-col justify-between h-[320px] transition-all duration-500 hover:-translate-y-2 group rounded-sm shadow-xl">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-serif text-4xl text-gold/20 group-hover:text-gold transition-colors duration-500 font-light">05</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-gold-dark font-semibold">Inovação</span>
+                        </div>
+                        <h3 class="font-serif text-xl tracking-wide text-white group-hover:text-gold transition-colors duration-500">Harmonização Corporal Bio</h3>
+                        <p class="text-white/60 text-xs font-light leading-relaxed">
+                            Tratamento focado na redução de celulite e gordura localizada com enzimas de alta absorção e vacuoterapia avançada computadorizada.
+                        </p>
+                    </div>
+                    <a href="#agendamento" class="text-gold text-[10px] tracking-widest uppercase font-semibold border-b border-gold/20 pb-1 self-start hover:border-gold hover:text-white transition-all duration-300">Saber Mais</a>
+                </div>
+
+                <!-- Serviço 06 -->
+                <div class="bg-espresso/40 border border-gold/10 hover:border-gold/60 p-8 flex flex-col justify-between h-[320px] transition-all duration-500 hover:-translate-y-2 group rounded-sm shadow-xl">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-serif text-4xl text-gold/20 group-hover:text-gold transition-colors duration-500 font-light">06</span>
+                            <span class="text-[9px] tracking-[0.2em] uppercase text-white/30 font-semibold">Relaxamento Absoluto</span>
+                        </div>
+                        <h3 class="font-serif text-xl tracking-wide text-white group-hover:text-gold transition-colors duration-500">Spa Facial Gold Therapy</h3>
+                        <p class="text-white/60 text-xs font-light leading-relaxed">
+                            Rito exclusivo de hidratação intensa com folha de ouro 24k, massagem de boas-vindas com pedras de jade quentes e aromaterapia personalizada.
+                        </p>
+                    </div>
+                    <a href="#agendamento" class="text-gold text-[10px] tracking-widest uppercase font-semibold border-b border-gold/20 pb-1 self-start hover:border-gold hover:text-white transition-all duration-300">Saber Mais</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO ANTES E DEPOIS INTERATIVA (Branco Marfim / Ouro / Castanho) -->
+    <section id="resultados" class="py-24 bg-ivory text-espresso-dark relative z-20">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna Esquerda: Texto Explicativo -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-gold tracking-[0.3em] uppercase text-xs font-semibold block">Ciência em Evidência</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-espresso-dark font-light leading-tight">Resultados que contam histórias reais</h2>
+                    <div class="w-16 h-[1px] bg-gold mt-2"></div>
+                    <p class="text-sm font-light text-espresso-dark/70 leading-relaxed">
+                        Nossos procedimentos são pensados para realçar e não para transformar de forma artificial. Arraste o cursor dourado no simulador ao lado para visualizar o efeito de restauração de colagénio, uniformização e viço proporcionado pelo nosso protocolo de <strong>Peeling Regenerador + Ultrassom Microfocado</strong> após apenas duas sessões.
+                    </p>
+                    <div class="pt-4 space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <span class="font-serif text-lg text-gold font-bold">1.</span>
+                            <span class="text-xs font-medium uppercase tracking-wider text-espresso-dark/80">Recuperação celular acelerada</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="font-serif text-lg text-gold font-bold">2.</span>
+                            <span class="text-xs font-medium uppercase tracking-wider text-espresso-dark/80">Atenuação visível de rugas finas</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="font-serif text-lg text-gold font-bold">3.</span>
+                            <span class="text-xs font-medium uppercase tracking-wider text-espresso-dark/80">Aumento expressivo do brilho natural</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: O Simulador Interativo Real (Antes/Depois) -->
+                <div class="lg:col-span-7 flex flex-col items-center">
+                    
+                    <!-- Contentor do Slider de Imagens -->
+                    <div class="relative w-full max-w-[600px] aspect-[4/3] rounded-lg overflow-hidden shadow-2xl border border-gold/30 select-none cursor-ew-resize" id="image-comparison-slider">
+                        
+                        <!-- Imagem do DEPOIS (Fundo) - Foto real estética de pele saudável iluminada -->
+                        <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=1200');"></div>
+                        
+                        <!-- Imagem do ANTES (Sobreposição cortada dinamicamente) - Foto real de textura natural de pele para tratamento -->
+                        <div class="absolute inset-0 w-full h-full bg-cover bg-center overflow-hidden transition-all duration-75" id="before-image-layer" style="width: 50%; background-image: url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=1200');"></div>
+                        
+                        <!-- Barra Divisora e Botão Dourados -->
+                        <div class="absolute top-0 bottom-0 w-[2px] bg-gold shadow-lg" id="slider-handle-line" style="left: 50%;">
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-espresso border-2 border-gold flex items-center justify-center shadow-2xl text-gold font-serif text-sm font-light">
+                                ↔
+                            </div>
+                        </div>
+
+                        <!-- Labels informativos -->
+                        <div class="absolute bottom-4 left-4 bg-espresso/90 border border-gold/30 px-3 py-1 text-[10px] tracking-widest text-gold uppercase z-10 rounded-sm">Antes</div>
+                        <div class="absolute bottom-4 right-4 bg-ivory border border-gold/30 px-3 py-1 text-[10px] tracking-widest text-espresso uppercase z-10 rounded-sm">Depois</div>
+                    </div>
+
+                    <span class="text-espresso-dark/50 text-[10px] tracking-widest uppercase mt-4 block">Arraste a barra para comparar</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO DEPOIMENTOS (Design Editorial Minimalista) -->
+    <section class="bg-espresso py-24 text-white relative z-20 overflow-hidden">
+        <div class="absolute top-0 right-1/4 w-[300px] h-[300px] bg-gold/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-20">
+                <span class="text-gold tracking-[0.4em] uppercase text-xs font-semibold block">Relatos Reais</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-white font-light">Palavras de Quem Confia</h2>
+                <div class="w-16 h-[1px] bg-gold mx-auto mt-4"></div>
+            </div>
+
+            <!-- Grelha de Depoimentos Clássicos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Depoimento 1 -->
+                <div class="bg-espresso-dark/50 border border-gold/10 p-8 rounded-sm space-y-6 shadow-xl flex flex-col justify-between">
+                    <p class="font-serif text-lg italic text-white/90 leading-relaxed font-light">
+                        "O atendimento é impecável. A Dra. analisa cada detalhe de forma muito profissional. Minha pele mudou completamente com a limpeza profunda associada ao LED. O ambiente transmite uma paz incrível."
+                    </p>
+                    <div class="border-t border-gold/10 pt-4 flex flex-col">
+                        <span class="font-serif text-base text-gold">Helena Vasconcellos</span>
+                        <span class="text-[9px] tracking-widest uppercase text-white/40 block mt-0.5">Empresária</span>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="bg-espresso-dark/50 border border-gold/10 p-8 rounded-sm space-y-6 shadow-xl flex flex-col justify-between">
+                    <p class="font-serif text-lg italic text-white/90 leading-relaxed font-light">
+                        "Fiz o contorno facial com Sculpting manual. É impressionante como as mãos dela esculpem o rosto. Um efeito lifting imediato sem nenhuma agulha. Vale cada centavo pela exclusividade."
+                    </p>
+                    <div class="border-t border-gold/10 pt-4 flex flex-col">
+                        <span class="font-serif text-base text-gold">Mariana Siqueira</span>
+                        <span class="text-[9px] tracking-widest uppercase text-white/40 block mt-0.5">Advogada</span>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="bg-espresso-dark/50 border border-gold/10 p-8 rounded-sm space-y-6 shadow-xl flex flex-col justify-between">
+                    <p class="font-serif text-lg italic text-white/90 leading-relaxed font-light">
+                        "Confio meus cuidados a ela há 3 anos. O protocolo com folha de ouro é simplesmente mágico. Uma experiência de spa que rejuvenesce não só a pele, mas a mente."
+                    </p>
+                    <div class="border-t border-gold/10 pt-4 flex flex-col">
+                        <span class="font-serif text-base text-gold">Clara Mendonça</span>
+                        <span class="text-[9px] tracking-widest uppercase text-white/40 block mt-0.5">Arquiteta</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO DE AGENDAMENTO & CONTACTO (Branco Marfim / Ouro / Espresso) -->
+    <section id="agendamento" class="relative bg-ivory py-24 z-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                
+                <!-- Coluna Esquerda: Informações de Agendamento -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-gold tracking-[0.3em] uppercase text-xs font-semibold block">A sua Jornada Começa Aqui</span>
+                        <h2 class="font-serif text-4xl md:text-5xl text-espresso-dark font-light leading-tight mt-2">Deseja um momento de transformação?</h2>
+                    </div>
+                    
+                    <p class="text-sm font-light text-espresso-dark/70 leading-relaxed">
+                        Preencha o formulário e a nossa concierge de beleza entrará em contacto via WhatsApp para confirmar o seu horário e alinhar os detalhes do seu rito de boas-vindas.
+                    </p>
+
+                    <div class="space-y-6 pt-6 border-t border-gold/30">
+                        <div>
+                            <span class="text-[10px] tracking-widest uppercase text-espresso-dark/50 block">Endereço da Clínica</span>
+                            <span class="font-serif text-lg text-espresso mt-1 block">Av. Pres. Juscelino Kubitschek, 1455 — Itaim Bibi, São Paulo</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] tracking-widest uppercase text-espresso-dark/50 block">Horários de Atendimento</span>
+                            <span class="font-serif text-lg text-espresso mt-1 block">Segunda a Sexta: 09:00 às 20:00<br>Sábado: 09:00 às 16:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Canal Direto Exclusivo com sinal de presença (Sem Emojis) -->
+                    <div class="pt-4">
+                        <a href="https://wa.me/5511999999999" target="_blank" class="inline-flex items-center space-x-4 bg-espresso text-gold border border-gold px-6 py-4 rounded-sm shadow-xl hover:bg-espresso-dark transition-all duration-300 group">
+                            <span class="relative flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-gold-metallic"></span>
+                            </span>
+                            <span class="text-xs tracking-[0.25em] uppercase font-semibold">Atendimento Exclusivo WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Formulário de Agendamento Moderno -->
+                <div class="lg:col-span-7 bg-white p-8 md:p-12 rounded-lg shadow-2xl border border-gold/20">
+                    <h3 class="font-serif text-2xl text-espresso mb-8 font-light">Solicitar Diagnóstico Facial</h3>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="name" class="text-[10px] tracking-widest uppercase text-espresso-dark/70 font-semibold">Nome Completo</label>
+                                <input type="text" id="name" required class="w-full bg-ivory border-b border-espresso/20 focus:border-gold outline-none py-3 px-4 text-xs tracking-wider transition-colors duration-300" placeholder="Insira o seu nome">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="phone" class="text-[10px] tracking-widest uppercase text-espresso-dark/70 font-semibold">Telemóvel WhatsApp</label>
+                                <input type="tel" id="phone" required class="w-full bg-ivory border-b border-espresso/20 focus:border-gold outline-none py-3 px-4 text-xs tracking-wider transition-colors duration-300" placeholder="(11) 99999-9999">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="treatment" class="text-[10px] tracking-widest uppercase text-espresso-dark/70 font-semibold">Tratamento de Interesse</label>
+                                <select id="treatment" class="w-full bg-ivory border-b border-espresso/20 focus:border-gold outline-none py-3 px-4 text-xs tracking-wider transition-colors duration-300 text-espresso-dark/80">
+                                    <option value="rejuvenescimento">Rejuvenescimento Ultra-Focado</option>
+                                    <option value="sculpting">Sculpting Facial Express</option>
+                                    <option value="peeling">Peeling Regenerador 4D</option>
+                                    <option value="limpeza">Limpeza de Pele Diamante</option>
+                                    <option value="outro">Gostaria de uma Avaliação Geral</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label for="date" class="text-[10px] tracking-widest uppercase text-espresso-dark/70 font-semibold">Data Preferencial</label>
+                                <input type="date" id="date" class="w-full bg-ivory border-b border-espresso/20 focus:border-gold outline-none py-3 px-4 text-xs tracking-wider transition-colors duration-300 text-espresso-dark/80">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="notes" class="text-[10px] tracking-widest uppercase text-espresso-dark/70 font-semibold">Observações / Algum sintoma ou queixa na pele?</label>
+                            <textarea id="notes" rows="4" class="w-full bg-ivory border-b border-espresso/20 focus:border-gold outline-none py-3 px-4 text-xs tracking-wider transition-colors duration-300" placeholder="Escreva resumidamente seus objetivos..."></textarea>
+                        </div>
+
+                        <!-- Botão de Envio Elegante -->
+                        <button type="submit" class="w-full bg-espresso text-gold font-semibold text-xs tracking-[0.25em] uppercase py-4 rounded-sm hover:bg-gold hover:text-espresso-dark transition-all duration-500 shadow-lg">
+                            Enviar Solicitação de Reserva
+                        </button>
+                    </form>
+
+                    <!-- Mensagem de Sucesso Amigável pós Envio (Oculta por padrão) -->
+                    <div id="form-success-modal" class="hidden mt-6 p-4 bg-gold/10 border border-gold text-center rounded-sm">
+                        <p class="font-serif text-lg text-espresso font-semibold">Solicitação recebida com sucesso!</p>
+                        <p class="text-xs text-espresso-dark/80 mt-1">A nossa concierge entrará em contacto nas próximas horas.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ (Preto Absoluto / Ouro) -->
+    <footer class="bg-espresso-dark text-white/50 py-16 border-t border-gold/10 z-20 relative">
+        <div class="max-w-7xl mx-auto px-6 text-center space-y-8">
+            
+            <!-- Logótipo Grande Minimalista -->
+            <div class="space-y-2">
+                <span class="font-serif text-3xl tracking-[0.3em] text-white">ISABELLA MONTE-MOR</span>
+                <span class="block text-[10px] tracking-[0.4em] text-gold uppercase">Estética Avançada</span>
+            </div>
+
+            <!-- Divisor Dourado Delgado -->
+            <div class="w-24 h-[1px] bg-gold/40 mx-auto"></div>
+
+            <!-- Hiperligações Rápidas -->
+            <div class="flex flex-wrap justify-center gap-8 text-xs tracking-widest uppercase font-light text-white/80">
+                <a href="#inicio" class="hover:text-gold transition-colors duration-300">Início</a>
+                <a href="#sobre" class="hover:text-gold transition-colors duration-300">A Profissional</a>
+                <a href="#especialidades" class="hover:text-gold transition-colors duration-300">Tratamentos</a>
+                <a href="#resultados" class="hover:text-gold transition-colors duration-300">Resultados</a>
+                <a href="#agendamento" class="hover:text-gold transition-colors duration-300">Reservas</a>
+            </div>
+
+            <!-- Licenciamento e Direitos Autorais -->
+            <div class="space-y-2 pt-6 text-[10px] tracking-[0.2em] font-light text-white/30 border-t border-white/5">
+                <p>&copy; 2026 Dra. Isabella Monte-Mor. Todos os direitos reservados.</p>
+                <p>Termos de Uso & Políticas de Privacidade Clínicas Avançadas.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVIDADE EXCLUSIVA (Javascript nativo para o Slider de Antes/Depois) -->
+    <script>
+        // 1. LÓGICA DO SLIDER COMPARADOR DE IMAGENS (Antes & Depois)
+        const sliderContainer = document.getElementById('image-comparison-slider');
+        const beforeLayer = document.getElementById('before-image-layer');
+        const sliderHandleLine = document.getElementById('slider-handle-line');
+
+        function moveSlider(xPosition) {
+            // Calcula o percentual horizontal do movimento do cursor dentro do contentor
+            const containerRect = sliderContainer.getBoundingClientRect();
+            let relativeX = xPosition - containerRect.left;
+            
+            // Delimita a movimentação entre as margens do contentor
+            if (relativeX < 0) relativeX = 0;
+            if (relativeX > containerRect.width) relativeX = containerRect.width;
+
+            const percentage = (relativeX / containerRect.width) * 100;
+            
+            // Aplica as larguras correspondentes à camada e ao divisor dourado
+            beforeLayer.style.width = `${percentage}%`;
+            sliderHandleLine.style.left = `${percentage}%`;
+        }
+
+        // Ouvintes de evento para Rato normal
+        sliderContainer.addEventListener('mousemove', function(e) {
+            moveSlider(e.clientX);
+        });
+
+        // Ouvintes de evento para Toque (Telemóveis e tablets)
+        sliderContainer.addEventListener('touchmove', function(e) {
+            if (e.touches && e.touches[0]) {
+                moveSlider(e.touches[0].clientX);
+            }
+        });
+
+
+        // 2. MENU MÓVEL DE NAVEGAÇÃO
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const line1 = document.getElementById('line1');
+        const line2 = document.getElementById('line2');
+        const line3 = document.getElementById('line3');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Animação das linhas do Menu Hambúrguer
+            line1.classList.toggle('rotate-45');
+            line1.classList.toggle('translate-y-[6px]');
+            line2.classList.toggle('opacity-0');
+            line3.classList.toggle('-rotate-45');
+            line3.classList.toggle('-translate-y-[9px]');
+        });
+
+        // Fecha o menu ao clicar nas ligações móveis
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                line1.classList.remove('rotate-45', 'translate-y-[6px]');
+                line2.classList.remove('opacity-0');
+                line3.classList.remove('-rotate-45', '-translate-y-[9px]');
+            });
+        });
+
+
+        // 3. ENVIO DO FORMULÁRIO DE CONTACTO (Simulação)
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('form-success-modal');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Exibe feedback de sucesso elegante
+            successModal.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                successModal.classList.add('hidden');
+            }, 5000);
+        });
+
+
+        // 4. OBSERVER DE ANIMAÇÕES DE ENTRADA AO ROLAR A PÁGINA
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const sectionsToAnimate = document.querySelectorAll('section');
+        
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Uma vez visível, para de vigiar para otimização de desempenho
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        sectionsToAnimate.forEach(section => {
+            section.classList.add('fade-in-section');
+            sectionObserver.observe(section);
+        });
+    </script>
+</body>
+</html>
